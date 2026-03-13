@@ -63,7 +63,7 @@ function Home() {
             with trusted guides.
           </h1>
           <p>
-            Find complete travel information, city highlights, and local tours
+            Find the complete travel information, city highlights, and local tours
             in one beautifully organized place. Plan your next journey with
             confidence.
           </p>
