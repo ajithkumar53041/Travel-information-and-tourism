@@ -10,7 +10,7 @@ const travelCategories = [
   { id: 'hotel', label: 'Hotel', icon: '🏨', color: '#a855f7' },
   { id: 'mall', label: 'Mall', icon: '🛍️', color: '#ec4899' },
   { id: 'nature', label: 'Nature', icon: '🏞️', color: '#14b8a6' },
-  { id: 'more', label: 'More', icon: '✨', color: '#64748b' },
+
 ]
 
 const customerExpectations = {
@@ -326,14 +326,14 @@ function PlanTrip() {
           <form onSubmit={handleSearch} className="search-form">
             <input
               type="text"
-              placeholder="Enter any place name (e.g., Mangalore, Goa, Delhi, Mumbai, Jaipur...)"
+              placeholder={`Search ${travelCategories.find(c => c.id === selectedCategory)?.label.toLowerCase()} places (e.g. Mangalore, Goa, Delhi...)`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="search-input"
               disabled={loading}
             />
             <button type="submit" className="search-button" disabled={loading}>
-              {loading ? 'Searching...' : 'Search'}
+              {loading ? 'Searching...' : '🔍 Search'}
             </button>
           </form>
         </section>

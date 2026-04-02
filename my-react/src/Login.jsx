@@ -20,15 +20,16 @@ function Login() {
   return (
     <div className="login-container">
       {/* Left Image Section */}
-      <div className="login-left">
+    <div className="login-left">
         <div className="overlay">
           <h1>Travel - Tourism</h1>
-          <p>
+          
+      <p>
             Travel is the only purchase that enriches you in ways
             beyond material wealth
-          </p>
+        </p>
         </div>
-      </div>
+    </div>
 
       {/* Right Form Section */}
       <div className="login-right">
@@ -44,7 +45,12 @@ function Login() {
 
           <div className="forgot">Forgot your password?</div>
 
-          <button type="submit" className="login-btn">LOGIN</button>
+              <Link to="/home">
+               </Link>
+                        <Link to="/">
+                                  <button className="login-btn">Login</button>
+
+          </Link>
 
           <p className="register">
             Don't have an account? <Link to="/register"><span>Register Now</span></Link>

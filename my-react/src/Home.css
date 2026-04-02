@@ -332,3 +332,101 @@
   }
 }
 
+
+/* Destination Guides */
+.service-card-clickable {
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.service-card-clickable:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.service-card-toggle {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 24px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.guide-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  border-color: var(--accent);
+}
+
+.guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.guide-place {
+  font-size: 1.15rem;
+  margin: 0;
+  color: var(--text-main);
+}
+
+.guide-state {
+  font-size: 0.75rem;
+  background: rgba(99,102,241,0.15);
+  color: #a5b4fc;
+  padding: 3px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.guide-row {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.guide-row span {
+  color: var(--text-main);
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.guide-plan-btn {
+  margin-top: 6px;
+  display: inline-block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.guide-plan-btn:hover {
+  color: color-mix(in srgb, var(--accent) 80%, white);
+}

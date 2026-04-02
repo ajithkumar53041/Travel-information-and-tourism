@@ -1,6 +1,16 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import './Home.css'
 import Card from './Card.jsx'
+
+const destinationGuides = [
+  { place: 'Coorg', state: 'Karnataka', season: 'Oct – Mar', highlights: 'Coffee estates, Abbey Falls, Dubare Elephant Camp', tips: 'Carry light woolens, best for couples and families' },
+  { place: 'Hampi', state: 'Karnataka', season: 'Nov – Feb', highlights: 'Virupaksha Temple, Vittala Temple, Matanga Hill', tips: 'Hire a local guide, wear comfortable shoes' },
+  { place: 'Gokarna', state: 'Karnataka', season: 'Oct – Mar', highlights: 'Om Beach, Kudle Beach, Mahabaleshwar Temple', tips: 'Trek between beaches, carry water and sunscreen' },
+  { place: 'Chikmagalur', state: 'Karnataka', season: 'Sep – Feb', highlights: 'Mullayanagiri Peak, Hebbe Falls, Coffee Estates', tips: 'Start treks early morning, book homestays in advance' },
+  { place: 'Mysore', state: 'Karnataka', season: 'Oct – Feb', highlights: 'Mysore Palace, Chamundi Hills, Brindavan Gardens', tips: 'Visit during Dasara festival for grand celebrations' },
+  { place: 'Udupi', state: 'Karnataka', season: 'Oct – Mar', highlights: 'Krishna Temple, Malpe Beach, St. Mary\'s Island', tips: 'Try authentic Udupi cuisine, take boat to St. Mary\'s Island' },
+]
 
 const popularDestinations = [
   {
@@ -11,19 +21,21 @@ const popularDestinations = [
       'https://www.keralatourism.org/_next/image/?url=http%3A%2F%2F127.0.0.1%2Fktadmin%2Fimg%2Fpages%2Fmobile%2Fmunnar-1723101236_d37cb4a4260539e5debd.webp&w=3840&q=75',
   },
   {
-    title: 'Golden Temple',
-    location: 'Amritsar, India',
-    category: 'Spiritual',
+    title: 'Sagara Temple',
+    location: 'shimoga, karnataka',
+    category: ' Temple',
     image:
-      'https://images.pexels.com/photos/169647/pexels-photo-169647.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0d/af/2e/f2/ikkeri-aghoreshvara-temple.jpg?w=500&h=-1&s=1',
   },
   {
-    title: 'Bandarban Hills',
-    location: 'Chittagong, Bangladesh',
+    title: 'Mullayanagiri Hills',
+    location: 'Chikmagalur, karnataka',
     category: 'Adventure',
     image:
-      'https://images.pexels.com/photos/672630/pexels-photo-672630.jpeg?auto=compress&cs=tinysrgb&w=800',
+      'https://dynamic-media-cdn.tripadvisor.com/media/photo-o/26/25/6e/67/caption.jpg?w=1400&h=-1&s=1',
   },
+
+  
   {
     title: 'Radhanagar Beach',
     location: 'Andaman and Nicobar Islands, India',
@@ -41,6 +53,8 @@ const experiences = [
 ]
 
 function Home() {
+  const [showGuides, setShowGuides] = useState(false)
+
   return (
     <div className="page-container" id="home">
       <section className="hero">
@@ -102,10 +116,11 @@ function Home() {
         </header>
 
         <div className="services-grid">
-          <div className="service-card">
+          <div className="service-card service-card-clickable" onClick={() => setShowGuides(v => !v)}>
             <span className="service-icon">🗺️</span>
             <h3>Destination guides</h3>
             <p>District-wise travel tips, seasons, and must‑see places.</p>
+            <span className="service-card-toggle">{showGuides ? '▲ Hide guides' : '▼ View guides'}</span>
           </div>
           <div className="service-card">
             <span className="service-icon">🏨</span>
@@ -123,6 +138,23 @@ function Home() {
             <p>Day trips and multi‑day tours with trusted local guides.</p>
           </div>
         </div>
+
+        {showGuides && (
+          <div className="guides-grid">
+            {destinationGuides.map((guide) => (
+              <div key={guide.place} className="guide-card">
+                <div className="guide-header">
+                  <h3 className="guide-place">{guide.place}</h3>
+                  <span className="guide-state">{guide.state}</span>
+                </div>
+                <p className="guide-row"><span>📅 Best Season:</span> {guide.season}</p>
+                <p className="guide-row"><span>⭐ Highlights:</span> {guide.highlights}</p>
+                <p className="guide-row"><span>💡 Tips:</span> {guide.tips}</p>
+                <Link to="/plan-trip" className="guide-plan-btn">Plan this trip ➜</Link>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="section" id="destinations">

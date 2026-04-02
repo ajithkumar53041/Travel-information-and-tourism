@@ -6,6 +6,7 @@ import PlanTrip from './PlanTrip.jsx'
 import Footer from './Footer.jsx'
 import Login from './Login.jsx'
 import Register from './Register.jsx'
+import Admin from './Admin.jsx'
 
 
 function App() {
@@ -19,6 +20,7 @@ function App() {
             <Route path="/plan-trip" element={<PlanTrip />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/admin" element={<Admin />} /> 
           </Routes>
         </main>
         <Footer />
